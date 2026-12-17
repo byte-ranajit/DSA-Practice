@@ -3,10 +3,8 @@ package org.example.twopointer;
 
 public class TwoPointerPattern {
     public static void main(String[] args) {
-        String string = "A man, a plan, a canal: Panama";
-        char[] s = new char[]{'h', 'e', 'l', 'l', 'o'};
-        int [] nums = {-4,-1,0,3,10};
-        squaresOfAsortedArray(nums);
+        int [] nums = {2,0,1};
+        sortColor(nums);
     }
 
     private static char[] reverseString(char[] str) {
@@ -72,6 +70,32 @@ public class TwoPointerPattern {
         }
 
         for(int list : result){
+            System.out.print(list + " ");
+        }
+    }
+
+    public static void sortColor(int [] nums){
+        int low = 0;
+        int mid = 0;
+        int high = nums.length - 1;
+        while(mid <= high){
+            if(nums[mid] == 0){
+                int temp =  nums[low];
+                nums[low] = nums[mid];
+                nums[mid] = temp;
+                low++;
+                mid++;
+            }else if(nums[mid] == 1){
+                mid++;
+            }else{
+                int temp =  nums[high];
+                nums[high] = nums[mid];
+                nums[mid] = temp;
+                high--;
+            }
+        }
+
+        for(int list : nums){
             System.out.print(list + " ");
         }
     }
